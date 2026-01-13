@@ -1,0 +1,79 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.14.36429.23
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "0 - API", "0 - API", "{02EA681E-C7D8-13C7-8484-4AC65E1B71E8}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "1 - Application", "1 - Application", "{EED8B843-A8E6-4D99-81E8-52124A814C94}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "2 - Domain", "2 - Domain", "{8C25CA22-7AD6-49F3-8074-9F7A9732E28C}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "3 - Infrastructure", "3 - Infrastructure", "{39DE3541-FA4C-4A02-868F-7BFDEF83F12A}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "4 - Shared", "4 - Shared", "{4972F4F3-AD91-4B66-9650-724C42F3B341}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TechSysLog.API", "TechSysLog.API\TechSysLog.API.csproj", "{452B0011-2560-4FEC-9DE1-984F3496F0DA}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TechSysLog.Application", "TechSysLog.Application\TechSysLog.Application.csproj", "{1393BA37-17CB-4D5B-8D15-03B824E7DFC6}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TechSysLog.Domain", "TechSysLog.Domain\TechSysLog.Domain.csproj", "{D36E19E0-D053-4819-A787-04BF8C9AB4C5}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "3.1 - Data", "3.1 - Data", "{01C3BAC3-0B6F-4314-B3F4-6A835F32FB92}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "3.2 - External", "3.2 - External", "{BBBBEAF5-DB7E-49B6-BFB8-B44D919A9519}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TechSysLog.Infrastructure.Data", "TechSysLog.Infrastructure.Data\TechSysLog.Infrastructure.Data.csproj", "{D692922E-24A7-425B-811F-FBE6C4098E92}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TechSysLog.Infrastructure.External", "TechSysLog.Infrastructure.External\TechSysLog.Infrastructure.External.csproj", "{49AD0263-BFA9-4B1C-8F77-E7762D6A6206}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TechSysLog.Shared", "TechSysLog.Shared\TechSysLog.Shared.csproj", "{6A0BEB34-F9C0-4779-95DC-F606D62A7338}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{452B0011-2560-4FEC-9DE1-984F3496F0DA}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{452B0011-2560-4FEC-9DE1-984F3496F0DA}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{452B0011-2560-4FEC-9DE1-984F3496F0DA}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{452B0011-2560-4FEC-9DE1-984F3496F0DA}.Release|Any CPU.Build.0 = Release|Any CPU
+		{1393BA37-17CB-4D5B-8D15-03B824E7DFC6}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{1393BA37-17CB-4D5B-8D15-03B824E7DFC6}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{1393BA37-17CB-4D5B-8D15-03B824E7DFC6}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{1393BA37-17CB-4D5B-8D15-03B824E7DFC6}.Release|Any CPU.Build.0 = Release|Any CPU
+		{D36E19E0-D053-4819-A787-04BF8C9AB4C5}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{D36E19E0-D053-4819-A787-04BF8C9AB4C5}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{D36E19E0-D053-4819-A787-04BF8C9AB4C5}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{D36E19E0-D053-4819-A787-04BF8C9AB4C5}.Release|Any CPU.Build.0 = Release|Any CPU
+		{D692922E-24A7-425B-811F-FBE6C4098E92}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{D692922E-24A7-425B-811F-FBE6C4098E92}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{D692922E-24A7-425B-811F-FBE6C4098E92}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{D692922E-24A7-425B-811F-FBE6C4098E92}.Release|Any CPU.Build.0 = Release|Any CPU
+		{49AD0263-BFA9-4B1C-8F77-E7762D6A6206}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{49AD0263-BFA9-4B1C-8F77-E7762D6A6206}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{49AD0263-BFA9-4B1C-8F77-E7762D6A6206}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{49AD0263-BFA9-4B1C-8F77-E7762D6A6206}.Release|Any CPU.Build.0 = Release|Any CPU
+		{6A0BEB34-F9C0-4779-95DC-F606D62A7338}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{6A0BEB34-F9C0-4779-95DC-F606D62A7338}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{6A0BEB34-F9C0-4779-95DC-F606D62A7338}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{6A0BEB34-F9C0-4779-95DC-F606D62A7338}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(NestedProjects) = preSolution
+		{452B0011-2560-4FEC-9DE1-984F3496F0DA} = {02EA681E-C7D8-13C7-8484-4AC65E1B71E8}
+		{1393BA37-17CB-4D5B-8D15-03B824E7DFC6} = {EED8B843-A8E6-4D99-81E8-52124A814C94}
+		{D36E19E0-D053-4819-A787-04BF8C9AB4C5} = {8C25CA22-7AD6-49F3-8074-9F7A9732E28C}
+		{01C3BAC3-0B6F-4314-B3F4-6A835F32FB92} = {39DE3541-FA4C-4A02-868F-7BFDEF83F12A}
+		{BBBBEAF5-DB7E-49B6-BFB8-B44D919A9519} = {39DE3541-FA4C-4A02-868F-7BFDEF83F12A}
+		{D692922E-24A7-425B-811F-FBE6C4098E92} = {01C3BAC3-0B6F-4314-B3F4-6A835F32FB92}
+		{49AD0263-BFA9-4B1C-8F77-E7762D6A6206} = {BBBBEAF5-DB7E-49B6-BFB8-B44D919A9519}
+		{6A0BEB34-F9C0-4779-95DC-F606D62A7338} = {4972F4F3-AD91-4B66-9650-724C42F3B341}
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {3AC8E54C-1C96-40A5-8376-523A0A67EC15}
+	EndGlobalSection
+EndGlobal
