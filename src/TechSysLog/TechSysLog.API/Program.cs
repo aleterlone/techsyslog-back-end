@@ -1,15 +1,49 @@
+using TechSysLog.API.Configurations;
+
 var builder = WebApplication.CreateBuilder(args);
 
-// Add services to the container.
+// AutoMapper
+
+AutoMapperConfig.AddAutoMapperConfiguration(builder.Services);
+
+// CORS
+
+string corsPadrao = "CorsPadrao";
+
+builder.Services.AddCors(options =>
+{
+    options.AddPolicy(name: corsPadrao,
+                      policy =>
+                      {
+                          policy.WithOrigins(
+                              "http://localhost:4200"
+                          );
+
+                          policy.AllowAnyMethod();
+                          policy.AllowAnyHeader();
+                          policy.AllowCredentials();
+                          policy.SetPreflightMaxAge(TimeSpan.FromMinutes(10));
+                      });
+});
+
+// Dependences
+
+DependencesConfig.AddDependenceConfiguration(builder.Services);
+
+// JWT
+
+JwtConfig.AddJwtConfiguration(builder.Services, "techsyslog_techsyslog_techsyslog"); // Temporário
+
+// MongoDb
+
+MongoDbConfig.AddMongoDbConfiguration(builder.Services, builder.Configuration);
 
 builder.Services.AddControllers();
-// Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
 
 var app = builder.Build();
 
-// Configure the HTTP request pipeline.
 if (app.Environment.IsDevelopment())
 {
     app.UseSwagger();
@@ -17,6 +51,8 @@ if (app.Environment.IsDevelopment())
 }
 
 app.UseHttpsRedirection();
+
+app.UseCors(corsPadrao);
 
 app.UseAuthorization();
 
