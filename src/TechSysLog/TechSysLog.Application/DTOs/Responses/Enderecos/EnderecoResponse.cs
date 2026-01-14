@@ -2,7 +2,7 @@
 {
     public class EnderecoResponse
     {
-        public int Id { get; set; }
+        public string Id { get; set; }
         public string Cep { get; set; }
         public string Logradouro { get; set; }
         public string Numero { get; set; }
@@ -13,6 +13,7 @@
 
         public EnderecoResponse()
         {
+            Id = string.Empty;
             Cep = string.Empty;
             Logradouro = string.Empty;
             Numero = string.Empty;

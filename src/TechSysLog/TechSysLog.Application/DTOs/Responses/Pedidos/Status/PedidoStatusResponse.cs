@@ -2,11 +2,12 @@
 {
     public class PedidoStatusResponse
     {
-        public int Id { get; set; }
+        public string Id { get; set; }
         public string Nome { get; set; }
 
         public PedidoStatusResponse()
         {
+            Id = string.Empty;
             Nome = string.Empty;
         }
     }

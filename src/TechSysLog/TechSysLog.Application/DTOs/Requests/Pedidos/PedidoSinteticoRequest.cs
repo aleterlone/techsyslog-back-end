@@ -10,11 +10,13 @@ namespace TechSysLog.Application.DTOs.Requests.Pedidos
         public DateTime? DataEntrega { get; set; }
         public string Descricao { get; set; }
         public decimal ValorTotal { get; set; }
-        public EnderecoRequest? EnderecoEntrega { get; set; }
+        public EnderecoRequest EnderecoEntrega { get; set; }
 
         public PedidoSinteticoRequest()
         {
             Descricao = string.Empty;
+
+            EnderecoEntrega = new EnderecoRequest();
         }
     }
 }

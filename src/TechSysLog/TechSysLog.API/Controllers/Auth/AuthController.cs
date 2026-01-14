@@ -57,8 +57,8 @@ namespace TechSysLog.API.Controllers.Auth
                     response = new AuthTokenResponse
                     {
                         Token = new JwtSecurityTokenHandler().WriteToken(token),
-                        UsuarioNome = "Teste",
-                        UsuarioId = 1
+                        UsuarioNome = usuario.Nome,
+                        UsuarioId = 0
                     };
                 }
                 else

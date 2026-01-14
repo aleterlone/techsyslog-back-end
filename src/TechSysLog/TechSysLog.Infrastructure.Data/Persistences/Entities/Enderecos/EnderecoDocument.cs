@@ -1,11 +1,15 @@
-﻿using MongoDB.Bson.Serialization.Attributes;
+﻿using MongoDB.Bson;
+using MongoDB.Bson.Serialization.Attributes;
+using TechSysLog.Domain.Entities.Enderecos;
 
 namespace TechSysLog.Infrastructure.Data.Persistences.Entities.Enderecos
 {
     public class EnderecoDocument
     {
         [BsonId]
-        public int Id { get; set; }
+        [BsonRepresentation(BsonType.ObjectId)]
+        public string? Id { get; set; }
+
         public string Cep { get; set; }
         public string Logradouro { get; set; }
         public string Numero { get; set; }
@@ -22,6 +26,21 @@ namespace TechSysLog.Infrastructure.Data.Persistences.Entities.Enderecos
             Bairro = string.Empty;
             Cidade = string.Empty;
             Estado = string.Empty;
+        }
+
+        public Endereco Mapear()
+        {
+            return new Endereco
+            {
+                Id = Id!,
+                Cep = Cep,
+                Logradouro = Logradouro,
+                Numero = Numero,
+                Complemento = Complemento,
+                Bairro = Bairro,
+                Cidade = Cidade,
+                Estado = Estado
+            };
         }
     }
 }

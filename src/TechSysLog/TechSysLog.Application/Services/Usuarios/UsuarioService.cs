@@ -25,7 +25,7 @@ namespace TechSysLog.Application.Services.Usuarios
             _usuarioRepository = usuarioRepository;
         }
 
-        public async Task<UsuarioResponse?> Incluir(UsuarioRequest usuario)
+        public async Task<UsuarioResponse> Incluir(UsuarioRequest usuario)
         {
             Usuario usuarioRequest = _mapper.Map<Usuario>(usuario);
 
