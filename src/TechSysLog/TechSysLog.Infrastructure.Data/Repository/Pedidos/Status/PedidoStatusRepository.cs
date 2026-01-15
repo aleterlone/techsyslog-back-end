@@ -26,7 +26,17 @@ namespace TechSysLog.Infrastructure.Data.Repository.Pedidos.Status
 
             return documents
                     .Select(d => d.Mapear())
+                    .OrderBy(d => d.Nome)
                     .ToList();
+        }
+
+        public async Task<PedidoStatus?> ObterPorId(string id)
+        {
+            PedidoStatusDocument? document = await _context.PedidoStatus
+                                                                .Find(p => p.Id == id)
+                                                                .FirstOrDefaultAsync();
+
+            return document.Mapear();
         }
     }
 }

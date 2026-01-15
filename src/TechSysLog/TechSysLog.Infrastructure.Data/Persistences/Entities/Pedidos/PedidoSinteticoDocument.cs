@@ -19,7 +19,8 @@ namespace TechSysLog.Infrastructure.Data.Persistences.Entities.Pedidos
         
         [BsonDateTimeOptions(Kind = DateTimeKind.Utc)]
         public DateTime? DataEntrega { get; set; }
-        
+
+        public string Nome { get; set; }
         public string Descricao { get; set; }
 
         [BsonRepresentation(BsonType.Decimal128)]
@@ -30,6 +31,7 @@ namespace TechSysLog.Infrastructure.Data.Persistences.Entities.Pedidos
 
         public PedidoSinteticoDocument()
         {
+            Nome = string.Empty;
             Descricao = string.Empty;
 
             EnderecoEntrega = new EnderecoDocument();
@@ -44,6 +46,7 @@ namespace TechSysLog.Infrastructure.Data.Persistences.Entities.Pedidos
                 NroPedido = NroPedido,
                 DataCadastro = DataCadastro,
                 DataEntrega = DataEntrega,
+                Nome = Nome,
                 Descricao = Descricao,
                 ValorTotal = ValorTotal,
                 EnderecoEntrega = EnderecoEntrega.Mapear(),

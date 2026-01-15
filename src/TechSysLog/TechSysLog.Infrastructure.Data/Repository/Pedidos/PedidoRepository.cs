@@ -1,5 +1,6 @@
 ﻿using MongoDB.Driver;
 using TechSysLog.Domain.Entities.Pedidos;
+using TechSysLog.Domain.Entities.Pedidos.Status;
 using TechSysLog.Domain.Interfaces.Repository.Pedidos;
 using TechSysLog.Infrastructure.Data.Contexts.MongoDB;
 using TechSysLog.Infrastructure.Data.Persistences.Entities.Enderecos;
@@ -20,6 +21,37 @@ namespace TechSysLog.Infrastructure.Data.Repository.Pedidos
             _context = context;
         }
 
+        public async Task<bool> AlterarPedidoStatusPorId(string id, PedidoStatus pedido_status, DateTime? dt_entrega)
+        {
+            PedidoSinteticoDocument? pedidoSintetico = await _context.PedidoSintetico
+                                                                .Find(p => p.Id == id)
+                                                                .FirstOrDefaultAsync();
+            if (pedidoSintetico != null)
+            {
+                UpdateDefinition<PedidoSinteticoDocument> atualizar = Builders<PedidoSinteticoDocument>.Update
+                                                                                .Set(p => p.Status, new PedidoStatusDocument()
+                                                                                {
+                                                                                    Id = pedido_status.Id,
+                                                                                    Nome = pedido_status.Nome
+                                                                                });
+
+                if (dt_entrega != null)
+                {
+                    atualizar = atualizar.Set(p => p.DataEntrega, dt_entrega);
+                }
+
+                UpdateResult update = await _context.PedidoSintetico
+                                                .UpdateOneAsync(
+                                                    p => p.Id == id,
+                                                    atualizar
+                                                );
+
+                return update.MatchedCount > 0 && update.ModifiedCount > 0;
+            }
+
+            return false;
+        }
+
         public async Task<PedidoSintetico?> Incluir(PedidoSintetico pedido_sintetico)
         {
             PedidoSinteticoDocument? ultimoPedido = await _context.PedidoSintetico
@@ -28,12 +60,13 @@ namespace TechSysLog.Infrastructure.Data.Repository.Pedidos
                                                             .Limit(1)
                                                             .FirstOrDefaultAsync();
 
-            long proximoNroPedido = ultimoPedido != null ? ultimoPedido.NroPedido++ : 1;
+            long proximoNroPedido = ultimoPedido != null ? ultimoPedido.NroPedido + 1 : 1;
 
             PedidoSinteticoDocument documentPedidoSintetico = new PedidoSinteticoDocument()
             {
                 NroPedido = proximoNroPedido,
                 DataCadastro = DateTime.UtcNow,
+                Nome = pedido_sintetico.Nome.Trim(),
                 Descricao = pedido_sintetico.Descricao.Trim(),
                 ValorTotal = pedido_sintetico.ValorTotal,
 
@@ -68,6 +101,7 @@ namespace TechSysLog.Infrastructure.Data.Repository.Pedidos
 
             return documents
                     .Select(d => d.Mapear())
+                    .OrderByDescending(d => d.DataCadastro)
                     .ToList();
         }
     }

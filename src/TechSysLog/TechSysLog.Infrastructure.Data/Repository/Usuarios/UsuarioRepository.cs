@@ -39,6 +39,7 @@ namespace TechSysLog.Infrastructure.Data.Repository.Usuarios
 
             return documents
                     .Select(d => d.Mapear())
+                    .OrderBy(d => d.Nome)
                     .ToList();
         }
 

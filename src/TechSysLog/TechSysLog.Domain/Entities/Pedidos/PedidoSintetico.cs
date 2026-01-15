@@ -9,6 +9,7 @@ namespace TechSysLog.Domain.Entities.Pedidos
         public long NroPedido { get; set; }
         public DateTime DataCadastro { get; set; }
         public DateTime? DataEntrega { get; set; }
+        public string Nome { get; set; }
         public string Descricao { get; set; }
         public decimal ValorTotal { get; set; }
         public Endereco EnderecoEntrega { get; set; }
@@ -17,6 +18,7 @@ namespace TechSysLog.Domain.Entities.Pedidos
         public PedidoSintetico()
         {
             Id = string.Empty;
+            Nome = string.Empty;
             Descricao = string.Empty;
 
             EnderecoEntrega = new Endereco();

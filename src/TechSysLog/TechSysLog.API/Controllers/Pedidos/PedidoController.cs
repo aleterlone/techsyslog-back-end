@@ -21,6 +21,19 @@ namespace TechSysLog.API.Controllers.Pedidos
             _pedidoService = pedidoService;
         }
 
+        [HttpPut("alterar-pedido-status-por-id")]
+        public async Task<IActionResult> AlterarPedidoStatusPorIdAsync(PedidoSinteticoAlterarStatusRequest pedido_sintetico_alterar_status)
+        {
+            try
+            {
+                return Ok(await _pedidoService.AlterarPedidoStatusPorId(pedido_sintetico_alterar_status));
+            }
+            catch (Exception e)
+            {
+                return StatusCode(500, e.Message);
+            }
+        }
+
         [HttpPost("incluir")]
         public async Task<IActionResult> IncluirAsync(PedidoSinteticoRequest pedido_sintetico)
         {
