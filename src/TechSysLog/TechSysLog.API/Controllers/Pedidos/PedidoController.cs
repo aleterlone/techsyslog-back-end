@@ -1,6 +1,9 @@
 ﻿using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.SignalR;
+using TechSysLog.API.Hubs.Pedidos;
 using TechSysLog.Application.DTOs.Requests.Pedidos;
+using TechSysLog.Application.DTOs.Responses.Notificacoes;
 using TechSysLog.Application.DTOs.Responses.Pedidos;
 using TechSysLog.Application.Interfaces.Pedidos;
 
@@ -11,13 +14,19 @@ namespace TechSysLog.API.Controllers.Pedidos
     [Route("api/pedido")]
     public class PedidoController : Controller
     {
+        private readonly IHubContext<NotificacaoHub> _notificacaoHub;
+
         private readonly IPedidoService _pedidoService;
 
         public PedidoController
         (
+            IHubContext<NotificacaoHub> notificacaoHub,
+
             IPedidoService pedidoService
         )
         {
+            _notificacaoHub = notificacaoHub;
+
             _pedidoService = pedidoService;
         }
 
@@ -40,6 +49,17 @@ namespace TechSysLog.API.Controllers.Pedidos
             try
             {
                 PedidoSinteticoResponse? response = await _pedidoService.Incluir(pedido_sintetico);
+
+                // Hub
+
+                NotificacaoHub notificacaoHub = new NotificacaoHub();
+
+                NotificacaoResponse notificacao = new NotificacaoResponse()
+                {
+                    PedidoSintetico = response
+                };
+
+                await notificacaoHub.Notificacao(notificacao, _notificacaoHub);
 
                 return Ok(response);
             }

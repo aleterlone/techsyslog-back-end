@@ -38,7 +38,11 @@ namespace TechSysLog.API.Controllers.Auth
 
                 if (usuario != null)
                 {
-                    Claim[] claims = [];
+                    Claim[] claims =
+                    [
+                        new Claim(JwtRegisteredClaimNames.NameId, usuario.Id),
+                        new Claim(JwtRegisteredClaimNames.Name, usuario.Nome)
+                    ];
 
                     // Chave
 
@@ -56,18 +60,14 @@ namespace TechSysLog.API.Controllers.Auth
 
                     response = new AuthTokenResponse
                     {
-                        Token = new JwtSecurityTokenHandler().WriteToken(token),
-                        UsuarioNome = usuario.Nome,
-                        UsuarioId = 0
+                        Token = new JwtSecurityTokenHandler().WriteToken(token)
                     };
                 }
                 else
                 {
                     response = new AuthTokenResponse
                     {
-                        Token = null,
-                        UsuarioNome = "",
-                        UsuarioId = 0
+                        Token = null
                     };
                 }
 

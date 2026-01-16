@@ -1,4 +1,5 @@
 using TechSysLog.API.Configurations;
+using TechSysLog.API.Hubs.Pedidos;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -34,6 +35,10 @@ DependencesConfig.AddDependenceConfiguration(builder.Services);
 
 JwtConfig.AddJwtConfiguration(builder.Services, "techsyslog_techsyslog_techsyslog"); // Temporário
 
+// Hub
+
+HubConfig.AddHubConfiguration(builder.Services);
+
 // MongoDb
 
 MongoDbConfig.AddMongoDbConfiguration(builder.Services, builder.Configuration);
@@ -56,6 +61,12 @@ app.UseCors(corsPadrao);
 
 app.UseAuthorization();
 
+app.UseWebSockets();
+
 app.MapControllers();
+
+// Hub
+
+app.MapHub<NotificacaoHub>("/notificacao");
 
 app.Run();
