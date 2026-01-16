@@ -47,6 +47,10 @@ builder.Services.AddControllers();
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
 
+// HTTP Client
+
+builder.Services.AddHttpClient();
+
 var app = builder.Build();
 
 if (app.Environment.IsDevelopment())
@@ -61,11 +65,11 @@ app.UseCors(corsPadrao);
 
 app.UseAuthorization();
 
-app.UseWebSockets();
-
 app.MapControllers();
 
 // Hub
+
+app.UseWebSockets();
 
 app.MapHub<NotificacaoHub>("/notificacao");
 

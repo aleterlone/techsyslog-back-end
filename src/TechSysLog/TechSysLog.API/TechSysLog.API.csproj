@@ -15,6 +15,7 @@
   <ItemGroup>
     <ProjectReference Include="..\TechSysLog.Application\TechSysLog.Application.csproj" />
     <ProjectReference Include="..\TechSysLog.Infrastructure.Data\TechSysLog.Infrastructure.Data.csproj" />
+    <ProjectReference Include="..\TechSysLog.Infrastructure.External\TechSysLog.Infrastructure.External.csproj" />
   </ItemGroup>
 
 </Project>
